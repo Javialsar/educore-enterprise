@@ -1,0 +1,7 @@
+-- EduCore Planning Enterprise 1.5
+CREATE TABLE IF NOT EXISTS planning_versions (id VARCHAR(36) PRIMARY KEY, planning_id VARCHAR(36) NOT NULL REFERENCES plannings(id), version_number INTEGER NOT NULL, snapshot_json TEXT NOT NULL, change_summary TEXT, created_by_user_id VARCHAR(36) NOT NULL REFERENCES users(id), created_at TIMESTAMP NOT NULL, CONSTRAINT uq_planning_version_number UNIQUE(planning_id, version_number));
+CREATE INDEX IF NOT EXISTS ix_planning_versions_planning_id ON planning_versions(planning_id);
+CREATE TABLE IF NOT EXISTS planning_comments (id VARCHAR(36) PRIMARY KEY, planning_id VARCHAR(36) NOT NULL REFERENCES plannings(id), author_user_id VARCHAR(36) NOT NULL REFERENCES users(id), body TEXT NOT NULL, is_resolved BOOLEAN NOT NULL DEFAULT FALSE, resolved_by_user_id VARCHAR(36) REFERENCES users(id), resolved_at TIMESTAMP, created_at TIMESTAMP NOT NULL);
+CREATE INDEX IF NOT EXISTS ix_planning_comments_planning_id ON planning_comments(planning_id);
+CREATE TABLE IF NOT EXISTS evaluation_instruments (id VARCHAR(36) PRIMARY KEY, planning_id VARCHAR(36) NOT NULL REFERENCES plannings(id), name VARCHAR(180) NOT NULL, instrument_type VARCHAR(50) NOT NULL, instructions TEXT NOT NULL, criteria_json TEXT NOT NULL, max_score FLOAT NOT NULL, created_by_user_id VARCHAR(36) NOT NULL REFERENCES users(id), created_at TIMESTAMP NOT NULL, updated_at TIMESTAMP NOT NULL);
+CREATE INDEX IF NOT EXISTS ix_evaluation_instruments_planning_id ON evaluation_instruments(planning_id);
